@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Invite for Nick</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background: #FFF0F5; 
+    display:flex; justify-content:center; align-items:center; 
+    min-height:100vh; margin:0; padding:10px;
+  }
+  .card { 
+    background:white; 
+    padding:20px; 
+    border-radius:20px; 
+    width:100%; max-width:380px; 
+    text-align:center; 
+    box-shadow:0 10px 25px rgba(255,182,193,0.3);
+    box-sizing:border-box;
+  }
+  h2 { color:#FF69B4; font-size:1.5em; margin-bottom:10px;}
+  p { color:#333; font-size:1em; line-height:1.5; margin-bottom:15px;}
+  button { 
+    padding:10px 15px; border:none; border-radius:12px; 
+    background:#FFB6C1; color:white; cursor:pointer; font-weight:bold;
+    font-size:1em;
+  }
+  @media (max-width: 400px){
+    h2 { font-size:1.3em;}
+    p { font-size:0.95em;}
+    button { font-size:0.95em; padding:8px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2 id="slide-title">Hi Nick 👋</h2>
+  <p id="slide-text">Hi Nick, hope you’re doing good! Here I just wanted to ask if….</p>
+  <button id="next-btn">Next ➡️</button>
+</div>
+
+<script>
+const slides = [
+  {title:"Movie idea 🎬", text:"You’re interested to watch a movie 'good boy' about the dog that can see the ghosts with me someday this week/weekend?"},
+  {title:"Availability 🗓️", text:"If so, please write here when’s your available"},
+  {title:"No pressure 💌", text:"Please don’t feel bad if you can’t make it/reject it."},
+  {title:"Understandable 🤍", text:"It would be understandable"},
+  {title:"Thanks! 😊", text:"Thanks!"}
+];
+
+let current = 0;
+
+const titleEl = document.getElementById('slide-title');
+const textEl = document.getElementById('slide-text');
+const btn = document.getElementById('next-btn');
+
+btn.addEventListener('click', () => {
+  if(current < slides.length){
+    titleEl.textContent = slides[current].title;
+    textEl.textContent = slides[current].text;
+    current++;
+    if(current === slides.length) btn.style.display = 'none'; // hide button at last slide
+  }
+});
+</script>
+
+</body>
+</html>
